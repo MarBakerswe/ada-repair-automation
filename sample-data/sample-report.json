@@ -1,0 +1,94 @@
+{
+    "run_id": "sample-audit-2025-01",
+    "timestamp": "2025-01-15T10:30:00Z",
+    "site_url": "https://example.com",
+    "pages": [
+        { "url": "https://example.com/", "title": "Home" },
+        { "url": "https://example.com/about/", "title": "About Us" },
+        { "url": "https://example.com/contact/", "title": "Contact" }
+    ],
+    "criteria_findings": {
+        "1.1.1": [
+            {
+                "finding_id": "f-001",
+                "criterion_id": "1.1.1",
+                "severity": "critical",
+                "page_url": "https://example.com/",
+                "selector": "img.hero-banner",
+                "element_summary": "<img class=\"hero-banner\" src=\"/banner.jpg\">",
+                "evidence": "Image element is missing an alt attribute.",
+                "description": "Hero banner image lacks alternative text, making it inaccessible to screen readers.",
+                "confidence": 0.98,
+                "needs_human_review": false
+            },
+            {
+                "finding_id": "f-002",
+                "criterion_id": "1.1.1",
+                "severity": "high",
+                "page_url": "https://example.com/about/",
+                "selector": ".team-photo img",
+                "element_summary": "<img src=\"/team.jpg\" alt=\"\">",
+                "evidence": "Image has an empty alt attribute but appears to convey meaningful content.",
+                "description": "Team photo has empty alt text but is not decorative — it conveys team identity information.",
+                "confidence": 0.85,
+                "needs_human_review": true
+            }
+        ],
+        "1.3.1": [
+            {
+                "finding_id": "f-003",
+                "criterion_id": "1.3.1",
+                "severity": "medium",
+                "page_url": "https://example.com/",
+                "selector": "div.nav-wrapper",
+                "element_summary": "<div class=\"nav-wrapper\">...<a>Link 1</a>...</div>",
+                "evidence": "Navigation links are in a div without a nav role or element.",
+                "description": "Navigation section is wrapped in a generic div instead of a <nav> element or element with role=\"navigation\".",
+                "confidence": 0.92,
+                "needs_human_review": false
+            }
+        ],
+        "1.4.10": [
+            {
+                "finding_id": "f-004",
+                "criterion_id": "1.4.10",
+                "severity": "medium",
+                "page_url": "https://example.com/",
+                "selector": ".hero-content",
+                "element_summary": "<div class=\"hero-content\" style=\"width:1200px\">",
+                "evidence": "Content overflows horizontally at 320px viewport width.",
+                "description": "Hero content section has a fixed width that causes horizontal scrolling at narrow viewports.",
+                "confidence": 0.95,
+                "needs_human_review": false
+            }
+        ],
+        "2.1.1": [
+            {
+                "finding_id": "f-005",
+                "criterion_id": "2.1.1",
+                "severity": "high",
+                "page_url": "https://example.com/",
+                "selector": "div.card-clickable",
+                "element_summary": "<div class=\"card-clickable\" onclick=\"navigate('/page')\">",
+                "evidence": "Interactive div element is not focusable via keyboard.",
+                "description": "Clickable card element uses onclick handler but lacks tabindex and keyboard event handlers.",
+                "confidence": 0.94,
+                "needs_human_review": false
+            }
+        ],
+        "4.1.2": [
+            {
+                "finding_id": "f-006",
+                "criterion_id": "4.1.2",
+                "severity": "high",
+                "page_url": "https://example.com/contact/",
+                "selector": "div.custom-dropdown",
+                "element_summary": "<div class=\"custom-dropdown\">...<span>Select option</span>...</div>",
+                "evidence": "Custom dropdown component lacks ARIA role, name, and state attributes.",
+                "description": "Custom-built dropdown control does not expose its role, name, or current value to assistive technologies.",
+                "confidence": 0.88,
+                "needs_human_review": true
+            }
+        ]
+    }
+}
